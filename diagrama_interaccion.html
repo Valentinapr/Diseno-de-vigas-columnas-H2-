@@ -85,8 +85,8 @@
     <div class="card">
       <h2>2 · Sección</h2>
       <div class="grid3">
-        <div><label>b — ancho (mm)</label><input type="number" id="b" value="400" step="5"></div>
-        <div><label>h — alto (mm)</label><input type="number" id="h" value="600" step="5"></div>
+        <div><label>b (ancho, mm)</label><input type="number" id="b" value="400" step="5"></div>
+        <div><label>h (alto, mm)</label><input type="number" id="h" value="600" step="5"></div>
         <div><label>Tipo de estribo</label>
           <select id="tie"><option value="tie">Estribos</option><option value="spiral">Espiral</option></select>
         </div>
@@ -421,16 +421,19 @@ document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('cha
 ['fc','fy','Es','b','h','tie'].forEach(id=>document.getElementById(id).addEventListener('input',recalc));
 
 function loadExample(){
-  // Columna 5 del parcial: 400x600 (lado 600 // análisis), 8#8 en 3 capas (3-2-3), 6 combinaciones.
+  // Columna 5 del Examen 4a: 400x600 (lado 600 // análisis), 8#8 en 3 capas (3-2-3), 6 combinaciones.
   // d' = 68.6 mm (rec. libre 40 + estribo #5 + db/2); capas en d = 68.6, 300, 531.4 mm.
+  // Criterio sísmico: el examen entrega Fs=(442,206,410) bruto en la tabla de cargas;
+  // por ser pórtico DES de concreto se adopta E = Fs/R con R=7, es decir E = Fs/7 = (63.1,29.4,58.6),
+  // y las combinaciones usan ±1.0E con ese E ya reducido (criterio de ingeniería adoptado).
   document.getElementById('fc').value=28; document.getElementById('fy').value=420;
   document.getElementById('b').value=400; document.getElementById('h').value=600;
   document.querySelector('#areaTbl tbody').innerHTML='';
   addArea(68.6,1530); addArea(300,1020); addArea(531.4,1530);
   document.querySelector('#comboTbl tbody').innerHTML='';
-  // puntos de demanda (Mu [kN·m], Pu [kN]) de calc_parcial.combos(1.0)
-  addCombo('1.4D',119,280); addCombo('1.2D+1.6L',142,320); addCombo('1.2D+L+E',187,357);
-  addCombo('1.2D+L-E',67,223); addCombo('0.9D+E',136,247); addCombo('0.9D-E',16.5,113);
+  // puntos de demanda (Mu [kN·m], Pu [kN]) de calc_parcial.combos(1.0), con E = Fs/7
+  addCombo('1.4D',119,280); addCombo('1.2D+1.6L',142,320); addCombo('1.2D+L+E',190,349);
+  addCombo('1.2D+L-E',63.9,231); addCombo('0.9D+E',140,239); addCombo('0.9D-E',13.4,121);
   document.querySelector('input[name=mode][value=area]').checked=true;
   document.getElementById('areaBox').classList.remove('hidden');
   document.getElementById('barsBox').classList.add('hidden');
